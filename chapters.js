@@ -24,10 +24,10 @@
    rien d'autre à changer nulle part (c'est tout l'intérêt d'avoir une
    seule liste). */
 const CHAPTERS = [
-  { id: 'logique',      name: 'LOGIQUE',       file: 'logique.html',      total: 42, active: true },
-  { id: 'calculus',     name: 'CALCULUS',      file: 'calculus.html',     total: 90, active: true },
-  { id: 'algebre',      name: 'ALGÈBRE',       file: 'algebre.html',      total: 115, active: true },
-  { id: 'analyse',      name: 'ANALYSE',       file: 'analyse.html',      total: 190, active: true },
+  { id: 'logique',      name: 'LOGIQUE',       file: 'logique.html',      total: 53, active: true },
+  { id: 'calculus',     name: 'CALCULUS',      file: 'calculus.html',     total: 101, active: true },
+  { id: 'algebre',      name: 'ALGÈBRE',       file: 'algebre.html',      total: 122, active: true },
+  { id: 'analyse',      name: 'ANALYSE',       file: 'analyse.html',      total: 214, active: true },
   { id: 'probabilites', name: 'PROBABILITÉS',  file: 'probabilites.html', total: 23, active: false },
   { id: 'statistiques', name: 'STATISTIQUES',  file: 'statistiques.html', total: 17, active: false },
   { id: 'java',         name: 'JAVA',          file: 'java.html',         total: 52, active: false },

@@ -1218,6 +1218,171 @@ const EXERCISES = [
       2: 'Supprimer une colonne reviendrait à supprimer une inconnue du système tout entier — l’échange de colonnes la garde, il change seulement l’ordre dans lequel les inconnues apparaissent.',
     },
   },
+  {
+    id: 'ex91', section: 'derivation',
+    statement: "Au programme du CC2, la dérivée de tan x est :",
+    options: [
+      "\\(1+\\tan^2 x=\\dfrac{1}{\\cos^2 x}\\)",
+      "\\(-\\dfrac{1}{\\sin^2 x}\\)",
+      "\\(\\dfrac{1}{1+x^2}\\)",
+    ],
+    correctIndex: 0,
+    explain: "Tableau des dérivées usuelles : \\((\\tan x)'=1+\\tan^2x=1/\\cos^2x\\), sur \\(]-\\pi/2+k\\pi\\,;\\pi/2+k\\pi[\\).",
+    wrongExplain: {
+      1: "C'est la dérivée de \\(\\cot x\\) (cotangente), pas de \\(\\tan x\\).",
+      2: "C'est la dérivée de \\(\\arctan x\\) : une réciproque, qui n'est pas au programme du CC.",
+    },
+  },
+  {
+    id: 'ex92', section: 'derivation',
+    statement: "La dérivée de \\(\\sqrt{x^2+1}\\) est :",
+    options: [
+      "\\(\\dfrac{x}{\\sqrt{x^2+1}}\\)",
+      "\\(\\dfrac{1}{2\\sqrt{x^2+1}}\\)",
+      "\\(\\dfrac{2x}{\\sqrt{x^2+1}}\\)",
+    ],
+    correctIndex: 0,
+    explain: "\\((\\sqrt u)'=u'/(2\\sqrt u)\\) avec \\(u=x^2+1\\), \\(u'=2x\\) : \\(2x/(2\\sqrt{x^2+1})=x/\\sqrt{x^2+1}\\).",
+    wrongExplain: {
+      1: "On a oublié le facteur \\(u'=2x\\) de la dérivée composée.",
+      2: "On a oublié de diviser par le 2 de \\(2\\sqrt u\\) : le 2 de \\(u'\\) se simplifie avec lui.",
+    },
+  },
+  {
+    id: 'ex93', section: 'derivation',
+    statement: "La dérivée de \\(\\cos(x^2)\\) est :",
+    options: [
+      "\\(-2x\\sin(x^2)\\)",
+      "\\(-\\sin(x^2)\\)",
+      "\\(2x\\sin(x^2)\\)",
+    ],
+    correctIndex: 0,
+    explain: "\\((\\cos u)'=-u'\\sin u\\) avec \\(u=x^2\\) : \\(-2x\\sin(x^2)\\).",
+    wrongExplain: {
+      1: "On a oublié \\(u'=2x\\) : la dérivée d'une composée se multiplie par la dérivée de l'intérieur.",
+      2: "Le signe moins de \\((\\cos u)'\\) est perdu.",
+    },
+  },
+  {
+    id: 'ex94', section: 'derivation',
+    statement: "La dérivée de \\(\\dfrac{1}{x^2+1}\\) est :",
+    options: [
+      "\\(-\\dfrac{2x}{(x^2+1)^2}\\)",
+      "\\(\\dfrac{2x}{(x^2+1)^2}\\)",
+      "\\(-\\dfrac{1}{(x^2+1)^2}\\)",
+    ],
+    correctIndex: 0,
+    explain: "\\((1/u)'=-u'/u^2\\) avec \\(u=x^2+1\\) : \\(-2x/(x^2+1)^2\\).",
+    wrongExplain: {
+      1: "Le signe moins de \\((1/u)'\\) est perdu.",
+      2: "On a oublié \\(u'=2x\\) au numérateur.",
+    },
+  },
+  {
+    id: 'ex95', section: 'primitives',
+    statement: "Intégration par parties : \\(\\int u'v=uv-\\int uv'\\). Pour \\(\\int xe^x\\,dx\\), on prend :",
+    options: [
+      "\\(v=x\\) (ce qu'on dérive) et \\(u'=e^x\\) (ce qu'on intègre) : on obtient \\(xe^x-e^x+C\\)",
+      "\\(v=e^x\\) et \\(u'=x\\) : on obtient \\(\\tfrac{x^2}{2}e^x-\\int\\tfrac{x^2}{2}e^x\\,dx\\), plus simple",
+      "\\(u'=x\\) et \\(v=x\\) : on obtient \\(x^2-\\int x\\,dx\\)",
+    ],
+    correctIndex: 0,
+    explain: "Polynôme × fonction usuelle : on DÉRIVE le polynôme (\\(v=x\\), \\(v'=1\\)) et on intègre l'exponentielle (\\(u=e^x\\)). Il reste \\(-\\int e^x\\,dx=-e^x\\).",
+    wrongExplain: {
+      1: "C'est correct mais pas plus simple : l'intégrale restante \\(\\int\\tfrac{x^2}{2}e^x\\) est PIRE que celle de départ (degré plus grand).",
+      2: "Ici \\(e^x\\) a disparu : on ne peut pas choisir \\(v=x\\) ET \\(u'=x\\), le produit \\(u'v\\) ferait \\(x^2\\), pas \\(xe^x\\).",
+    },
+  },
+  {
+    id: 'ex96', section: 'primitives',
+    statement: "La valeur de \\(\\int_0^1 xe^x\\,dx\\) est :",
+    options: [
+      "\\(1\\)",
+      "\\(e-1\\)",
+      "\\(e\\)",
+    ],
+    correctIndex: 0,
+    explain: "\\([xe^x]_0^1-\\int_0^1e^x\\,dx=e-(e-1)=1\\).",
+    wrongExplain: {
+      1: "On a oublié le \\(-\\int\\) : \\([xe^x]_0^1=e\\) n'est que le premier morceau, et \\(e-1\\) est la valeur de \\(\\int_0^1e^x\\,dx\\) (erreur n°4 du journal).",
+      2: "\\(e=[xe^x]_0^1\\) est le crochet seul : il faut encore retrancher \\(\\int_0^1e^x\\,dx=e-1\\).",
+    },
+  },
+  {
+    id: 'ex97', section: 'sommes',
+    statement: "La valeur de \\(\\sum_{k=1}^{n}3\\) est :",
+    options: [
+      "\\(3n\\)",
+      "\\(3\\)",
+      "\\(3^n\\)",
+    ],
+    correctIndex: 0,
+    explain: "Une constante sommée \\(n\\) fois (de \\(k=1\\) à \\(n\\)) : \\(3+3+\\cdots+3=3n\\).",
+    wrongExplain: {
+      1: "Le 3 ne dépend pas de \\(k\\), mais il est quand même ajouté \\(n\\) fois, une fois par valeur de \\(k\\).",
+      2: "\\(3^n\\) serait un PRODUIT de \\(n\\) facteurs 3, pas une somme.",
+    },
+  },
+  {
+    id: 'ex98', section: 'sommes',
+    statement: "La valeur de \\(\\sum_{k=0}^{n}\\binom{n}{k}2^k\\) est :",
+    options: [
+      "\\(3^n\\)",
+      "\\(2^n\\)",
+      "\\(2^{n+1}\\)",
+    ],
+    correctIndex: 0,
+    explain: "Binôme : \\(\\sum\\binom nk a^kb^{n-k}=(a+b)^n\\). Ici \\(b=1\\) est caché : \\(\\sum\\binom nk2^k\\cdot1^{n-k}=(2+1)^n=3^n\\).",
+    wrongExplain: {
+      1: "On a oublié le \\(1^{n-k}\\) caché : \\(2^n\\) serait \\(\\sum\\binom nk\\) (tous les \\(a^k\\) valant 1), pas celle-ci.",
+      2: "\\(2^{n+1}\\) n'a pas de lien avec la formule du binôme ici.",
+    },
+  },
+  {
+    id: 'ex99', section: 'sommes',
+    statement: "La valeur de \\(\\sum_{k=1}^{n}3^k\\) est :",
+    options: [
+      "\\(\\dfrac{3(3^n-1)}{2}\\)",
+      "\\(\\dfrac{3^{n+1}-1}{2}\\)",
+      "\\(\\dfrac{3^n-1}{2}\\)",
+    ],
+    correctIndex: 0,
+    explain: "Géométrique = premier terme × \\((1-q^{\\text{nb de termes}})/(1-q)\\) : premier terme 3, \\(n\\) termes, \\(q=3\\) : \\(3(1-3^n)/(1-3)=3(3^n-1)/2\\).",
+    wrongExplain: {
+      1: "C'est \\(\\sum_{k=0}^{n}3^k\\) (on commence à \\(k=0\\), premier terme 1, \\(n+1\\) termes). Ici le premier terme vaut 3.",
+      2: "On a pris le premier terme égal à 1 : c'est la somme de \\(k=0\\) à \\(n-1\\).",
+    },
+  },
+  {
+    id: 'ex100', section: 'sommes',
+    statement: "En posant \\(p=k+1\\), \\(\\sum_{k=1}^{n}a_k\\) devient :",
+    options: [
+      "\\(\\sum_{p=2}^{n+1}a_{p-1}\\)",
+      "\\(\\sum_{p=0}^{n-1}a_{p-1}\\)",
+      "\\(\\sum_{p=2}^{n}a_{p-1}\\)",
+    ],
+    correctIndex: 0,
+    explain: "Changement d'indice : les DEUX bornes bougent (\\(k=1\\Rightarrow p=2\\), \\(k=n\\Rightarrow p=n+1\\)) et le terme général se réécrit avec \\(k=p-1\\).",
+    wrongExplain: {
+      1: "Les bornes ont bougé dans le mauvais sens (\\(p=k-1\\) au lieu de \\(p=k+1\\)).",
+      2: "Seule la borne du bas a changé : \\(k=n\\) devient \\(p=n+1\\), pas \\(n\\) (erreur du journal : indexation, la plus fréquente).",
+    },
+  },
+  {
+    id: 'ex101', section: 'sommes',
+    statement: "La valeur de \\(\\sum_{k=1}^{n}\\dfrac{1}{k(k+1)}\\), avec \\(\\dfrac{1}{k(k+1)}=\\dfrac1k-\\dfrac1{k+1}\\), est :",
+    options: [
+      "\\(1-\\dfrac{1}{n+1}\\)",
+      "\\(1-\\dfrac{1}{n}\\)",
+      "\\(\\dfrac{1}{n+1}\\)",
+    ],
+    correctIndex: 0,
+    explain: "Télescopage : il reste le premier \\(1/1\\) et le dernier \\(-1/(n+1)\\) (on remplace \\(k\\) par \\(n\\) dans \\(-1/(k+1)\\)).",
+    wrongExplain: {
+      1: "Le dernier morceau est \\(-\\dfrac1{n+1}\\) : on a oublié le « +1 » en remplaçant \\(k\\) par \\(n\\).",
+      2: "Le premier terme \\(1/1=1\\) ne s'annule avec rien : il reste.",
+    },
+  },
 ];
 
 const SECTIONS = [

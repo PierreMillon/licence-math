@@ -1671,6 +1671,111 @@ const EXERCISES = [
       2: 'La valeur du coefficient dominant \\(a\\) (qu’il vaille \\(1\\) ou non) n’a aucune influence sur l’irréductibilité — seul le signe du discriminant compte.',
     },
   },
+  {
+    id: 'ex116', section: 'ev-familles',
+    statement: "Sachant que \\((u,v)\\) est libre, pour montrer que \\((u+v,u-v)\\) est libre on commence par :",
+    options: [
+      "« Soient \\((\\alpha,\\beta)\\in\\mathbb{R}^2\\) tels que \\(\\alpha(u+v)+\\beta(u-v)=0_E\\) »",
+      "« Supposons \\((u+v,u-v)\\) liée »",
+      "Calculer le déterminant de \\(u+v\\) et \\(u-v\\)",
+    ],
+    correctIndex: 0,
+    explain: "Libre = la seule combinaison linéaire nulle est la combinaison à coefficients tous nuls. On pose donc une combinaison nulle et on montre que \\(\\alpha=\\beta=0\\).",
+    wrongExplain: {
+      1: "On ne suppose pas « liée » : on pose une combinaison nulle et on regarde si les coefficients sont forcément nuls (TD, Ex 14).",
+      2: "\\(u\\) et \\(v\\) sont des vecteurs d'un espace quelconque : il n'y a ni coordonnées ni déterminant.",
+    },
+  },
+  {
+    id: 'ex117', section: 'ev-familles',
+    statement: "On a \\((\\alpha+\\beta)u+(\\alpha-\\beta)v=0_E\\) et \\((u,v)\\) est libre. On en déduit :",
+    options: [
+      "\\(\\alpha+\\beta=0\\) et \\(\\alpha-\\beta=0\\), d'où \\(\\alpha=\\beta=0\\)",
+      "\\(\\alpha=\\beta=0\\) directement, car \\(u\\) et \\(v\\) sont non nuls",
+      "\\(\\alpha+\\beta=\\alpha-\\beta\\), donc \\(\\beta=0\\) seulement",
+    ],
+    correctIndex: 0,
+    explain: "On pose \\(\\lambda=\\alpha+\\beta\\), \\(\\mu=\\alpha-\\beta\\) : \\(\\lambda u+\\mu v=0_E\\) et (u,v) libre donnent \\(\\lambda=\\mu=0\\). Puis (1)+(2) : \\(2\\alpha=0\\), et \\(\\beta=0\\).",
+    wrongExplain: {
+      1: "Libre ne veut pas dire « non nuls » : ce sont les COEFFICIENTS \\(\\alpha+\\beta\\) et \\(\\alpha-\\beta\\) qui sont nuls, pas \\(\\alpha\\) et \\(\\beta\\) tout de suite.",
+      2: "Rien n'autorise à égaler les deux coefficients : c'est chacun qui vaut 0.",
+    },
+  },
+  {
+    id: 'ex118', section: 'ev-familles',
+    statement: "Dans « Soient \\((\\alpha,\\beta)\\) tels que… » puis « Posons \\(\\lambda=\\alpha+\\beta\\), \\(\\mu=\\alpha-\\beta\\) », qui choisit quoi ?",
+    options: [
+      "« Soient » : l'adversaire choisit \\(\\alpha,\\beta\\) ; « Posons » : c'est moi qui choisis \\(\\lambda,\\mu\\)",
+      "« Soient » : je choisis ; « Posons » : l'adversaire choisit",
+      "Aucune différence, les deux mots sont interchangeables",
+    ],
+    correctIndex: 0,
+    explain: "Soit = objet reçu, sur lequel on ne sait rien de plus que l'hypothèse ; Posons = objet que je construis. Confondre les deux est l'erreur n°4 du journal (variables).",
+    wrongExplain: {
+      1: "C'est l'inverse : on ne choisit pas les \\((\\alpha,\\beta)\\) d'une preuve « pour tout ».",
+      2: "Ils ne le sont pas : « Posons x = … » sur un x déjà donné, ou « Soit x » sur un objet qu'on veut construire, sont des fautes.",
+    },
+  },
+  {
+    id: 'ex119', section: 'ev-familles',
+    statement: "Pourquoi la famille \\((u,u)\\) est-elle liée ?",
+    options: [
+      "Parce que \\(1\\cdot u+(-1)\\cdot u=0_E\\) avec \\((1,-1)\\neq(0,0)\\)",
+      "Parce que \\(u=0_E\\)",
+      "Parce que \\(u\\) est de dimension 1",
+    ],
+    correctIndex: 0,
+    explain: "Liée = il existe une combinaison nulle à coefficients non tous nuls. Ici \\(u-u=0_E\\), et ça marche pour tout \\(u\\), même non nul.",
+    wrongExplain: {
+      1: "Faux : \\((u,u)\\) est liée même si \\(u\\neq0_E\\) ; \\(u=0_E\\) n'est qu'un cas particulier.",
+      2: "La dimension n'est pas au cours : à ne pas utiliser dans une preuve (et ça n'a pas de sens pour un vecteur).",
+    },
+  },
+  {
+    id: 'ex120', section: 'ev-familles',
+    statement: "Pour montrer par contraposition « \\((u,v)\\) liée \\(\\Rightarrow\\) \\((u+v,u-v)\\) liée », on démontre :",
+    options: [
+      "« \\((u+v,u-v)\\) libre \\(\\Rightarrow\\) \\((u,v)\\) libre »",
+      "« \\((u,v)\\) libre \\(\\Rightarrow\\) \\((u+v,u-v)\\) libre »",
+      "« \\((u,v)\\) liée \\(\\Rightarrow\\) \\((u+v,u-v)\\) libre »",
+    ],
+    correctIndex: 0,
+    explain: "La contraposée de « P ⇒ Q » est « non Q ⇒ non P ». Ici non Q = « \\((u+v,u-v)\\) libre », non P = « \\((u,v)\\) libre ».",
+    wrongExplain: {
+      1: "C'est la question 1 du TD, qui est une autre implication (non la contraposée de celle-ci).",
+      2: "Ce n'est pas la contraposée : c'est une affirmation qui contredit la conclusion voulue.",
+    },
+  },
+  {
+    id: 'ex121', section: 'ev-engendre',
+    statement: "Pour le plan \\(F\\) d'équation \\(5x+8y-4z=0\\) dans \\(\\mathbb{R}^3\\), la méthode qui donne une famille génératrice est :",
+    options: [
+      "Isoler \\(z=\\tfrac54x+2y\\), écrire \\((x,y,z)=x\\,w_1+y\\,w_2\\) avec \\(w_1=(1,0,\\tfrac54)\\) et \\(w_2=(0,1,2)\\) : donc \\(F=\\text{Vect}(w_1,w_2)\\)",
+      "Prendre les coefficients de l'équation : \\(F=\\text{Vect}\\big((5,8,-4)\\big)\\)",
+      "Isoler \\(z\\) puis conclure \\(F=\\text{Vect}\\big((1,0,0),(0,1,0)\\big)\\)",
+    ],
+    correctIndex: 0,
+    explain: "On écrit \\(x\\) et \\(y\\) librement, \\(z\\) en fonction d'eux, puis on met en colonnes : \\(x\\) multiplie un vecteur, \\(y\\) l'autre. Vérification : \\(5\\cdot1-4\\cdot\\tfrac54=0\\) et \\(8-4\\cdot2=0\\).",
+    wrongExplain: {
+      1: "\\((5,8,-4)\\) est un vecteur NORMAL au plan : il n'est même pas dans \\(F\\) (\\(25+64+16\\neq0\\)). Une droite ne peut pas engendrer un plan.",
+      2: "On a oublié que \\(z\\) dépend de \\(x\\) et \\(y\\) : ces vecteurs engendrent le plan \\(z=0\\), pas \\(F\\).",
+    },
+  },
+  {
+    id: 'ex122', section: 'ev-engendre',
+    statement: "Pour des composantes entières, par quel vecteur remplace-t-on \\((1,0,\\tfrac54)\\) sans changer \\(\\text{Vect}\\) ?",
+    options: [
+      "\\((4,0,5)\\)",
+      "\\((1,0,5)\\)",
+      "\\((5,0,4)\\)",
+    ],
+    correctIndex: 0,
+    explain: "On multiplie par le scalaire non nul 4 : \\(\\text{Vect}(4w)=\\text{Vect}(w)\\). Vérification : \\(5\\cdot4+0-4\\cdot5=0\\).",
+    wrongExplain: {
+      1: "On n'a multiplié que la dernière composante : \\(5\\cdot1-4\\cdot5=-15\\neq0\\), le vecteur sort de \\(F\\).",
+      2: "On a échangé les deux composantes extrêmes : \\(5\\cdot5-4\\cdot4=9\\neq0\\), le vecteur sort de \\(F\\).",
+    },
+  },
 ];
 
 const SECTIONS = [

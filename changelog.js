@@ -6,6 +6,7 @@
    ============================================================ */
 
 const VERSIONS = [
+  { v: 170, date: "12/12/2026", desc: "<ul><li>ANALYSE : 24 questions — équivalents (TD du 9/12), borne sup/inf (ancien CC), suite du sinus (sujet CC2)</li><li>LOGIQUE : 11 questions — injective/surjective, composées, images (TD du 10/12)</li><li>ALGÈBRE : 7 questions — familles libres, Vect d'un plan</li><li>CALCULUS : 11 questions — dérivées, IPP, sommes</li></ul>" },
   { v: 169, date: "15/11/2026", desc: "RÉFLEXES LÉVY : deux titres de section avec des signes mathématiques bruts corrigés" },
   { v: 168, date: "14/11/2026", desc: "ALGÈBRE : 11 questions sur les polynômes — degré paramétré, division, multiplicité, décomposition R[X]/C[X]" },
   { v: 167, date: "14/11/2026", desc: "ANALYSE : 41 questions — relations/ordre, fonctions de référence, suites extraites, borne sup/inf, tirées du cours Charron" },
