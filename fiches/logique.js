@@ -349,6 +349,171 @@ const EXERCISES = [
     correctIndex: 0,
     explain: "Le cours démontre la chaîne d'équivalences aRb ⇔ a∈b̄ ⇔ b∈ā ⇔ ā=b̄ (en notant ā la classe de a).",
   },
+  {
+    id: 'ex43', section: 'injectivite',
+    statement: "Pour prouver que f : x ↦ x/(x−1), définie sur ]0,1[ ∪ ]1,+∞[, est injective, on rédige :",
+    options: [
+      "« Soient x, y du domaine tels que f(x)=f(y). Montrons x=y. »",
+      "« Soit y ∈ ℝ. Posons x = … Montrons f(x)=y. »",
+      "« Soit x du domaine. Montrons f(x)=x. »",
+    ],
+    correctIndex: 0,
+    explain: "Injectivité : on PREND deux éléments qui ont la même image et on montre qu'ils sont égaux (tableau de M. Meunier, Ex 29 chap. V).",
+    wrongExplain: {
+      1: "C'est le début d'une preuve de SURJECTIVITÉ : on part d'une valeur y de l'arrivée et on construit un antécédent.",
+      2: "f(x)=x décrit les points fixes de f, ça n'a rien à voir avec l'injectivité.",
+    },
+  },
+  {
+    id: 'ex44', section: 'injectivite',
+    statement: "Avec x, y ≠ 1 et x/(x−1) = y/(y−1), le produit en croix donne :",
+    options: [
+      "x(y−1) = y(x−1), donc xy − x = xy − y, donc x = y",
+      "x(x−1) = y(y−1), donc x = y",
+      "On ne peut pas conclure sans le tableau de variations de f",
+    ],
+    correctIndex: 0,
+    explain: "Produit en croix : numérateur de gauche × dénominateur de droite = numérateur de droite × dénominateur de gauche. Les xy s'annulent et il reste −x = −y.",
+    wrongExplain: {
+      1: "Ce n'est pas le produit en croix (on a multiplié x par son PROPRE dénominateur). De plus x(x−1)=y(y−1) autorise aussi x+y=1 : on ne pourrait pas conclure x=y.",
+      2: "Le calcul algébrique suffit ici, et c'est celui qui est attendu : au chapitre V, on ne prouve pas avec un tableau de variations (le graphe sert à conjecturer, le calcul à prouver).",
+    },
+  },
+  {
+    id: 'ex45', section: 'surjectivite',
+    statement: "Pour montrer que f : x ↦ x/(x−1), de ]0,1[ ∪ ]1,+∞[ dans ℝ, n'est pas surjective, la rédaction du tableau est :",
+    options: [
+      "Choisir une valeur (1/2) et montrer par l'absurde qu'elle n'a pas d'antécédent : x/(x−1)=1/2 donne x=−1, qui n'est pas dans le domaine",
+      "Montrer que f n'est pas injective",
+      "Tracer le graphe et lire qu'il manque des valeurs",
+    ],
+    correctIndex: 0,
+    explain: "Non-surjective : un contre-exemple chiffré. Si 1/2 avait un antécédent x, on aurait x/(x−1)=1/2 ⇔ 2x=x−1 ⇔ x=−1 ∉ domaine : contradiction.",
+    wrongExplain: {
+      1: "Injective et surjective sont deux propriétés indépendantes : f est ici injective ET non surjective.",
+      2: "Le graphe sert à trouver la bonne valeur à tester, mais ne prouve rien : le calcul fait foi.",
+    },
+  },
+  {
+    id: 'ex46', section: 'surjectivite',
+    statement: "Pour f(x) = x/(x−1), pourquoi la valeur 1 n'a-t-elle aucun antécédent ?",
+    options: [
+      "x/(x−1)=1 ⇔ x=x−1 ⇔ 0=−1 : impossible",
+      "Son antécédent serait x=1, qui est exclu du domaine",
+      "x/(x−1)=1 ⇔ x=1",
+    ],
+    correctIndex: 0,
+    explain: "On résout f(x)=1 : en multipliant par x−1 (non nul) on obtient x=x−1, soit 0=−1. L'équation n'a aucune solution, pas même hors domaine (f(x) = 1 + 1/(x−1) ne vaut jamais 1).",
+    wrongExplain: {
+      1: "f(1) n'existe pas (division par 0) : x=1 n'est PAS un antécédent de 1, il n'a pas d'image du tout.",
+      2: "En multipliant par x−1 on obtient x=x−1, pas x=1 : x est simplifié des deux côtés.",
+    },
+  },
+  {
+    id: 'ex47', section: 'surjectivite',
+    statement: "Surjectivité sur ℝ² → ℝ : après « Soit m ∈ ℝ. », comment introduit-on les antécédents x et y ?",
+    options: [
+      "« Posons x = … et y = … », puis on vérifie que (x,y) est dans l'ensemble de départ ET que f(x,y)=m",
+      "« Soient x, y ∈ ℝ », comme pour l'injectivité",
+      "« Supposons x = … et y = … »",
+    ],
+    correctIndex: 0,
+    explain: "Soit = on reçoit un objet quelconque ; Posons = on CHOISIT un objet. Le m est reçu, x et y sont choisis à partir de m.",
+    wrongExplain: {
+      1: "« Soient x, y » dit que x et y sont reçus : ce serait prouver une propriété pour tout couple, pas construire un antécédent.",
+      2: "« Supposons » sert à poser une hypothèse (par l'absurde, ou dans une implication), pas à construire un objet.",
+    },
+  },
+  {
+    id: 'ex48', section: 'surjectivite',
+    statement: "En cherchant (x,y) tel que f(x,y)=m, le calcul donne f(x,y)=m−1. Que faire ?",
+    options: [
+      "Ne pas conclure : remonter chercher l'erreur dans le choix de x et y",
+      "Écrire « donc f est surjective »",
+      "Écrire « donc f n'est pas surjective »",
+    ],
+    correctIndex: 0,
+    explain: "Si le calcul ne redonne pas exactement m, la construction est fausse : on ne force JAMAIS le résultat attendu (erreur n°2 du journal : conclure alors que le calcul ne donne pas le résultat).",
+    wrongExplain: {
+      1: "Le calcul ne montre pas f(x,y)=m : conclure serait écrire une phrase fausse pour faire plaisir au correcteur.",
+      2: "Un mauvais choix de (x,y) ne prouve pas l'absence d'antécédent : un autre choix peut marcher.",
+    },
+  },
+  {
+    id: 'ex49', section: 'composition',
+    statement: "Si g∘f est injective, que peut-on affirmer ?",
+    options: [
+      "f est injective (c'est la PREMIÈRE fonction qui hérite)",
+      "g est injective",
+      "f et g sont toutes les deux injectives",
+    ],
+    correctIndex: 0,
+    explain: "Si f(x)=f(y) alors g(f(x))=g(f(y)), donc x=y : f est injective. On entre par f.",
+    wrongExplain: {
+      1: "Faux : f : {0}→ℝ, 0↦1 et g : x↦x² donnent g∘f injective (un seul élément) alors que g(1)=g(−1).",
+      2: "Même contre-exemple : g∘f injective n'impose rien à g sur ce qui n'est pas atteint par f.",
+    },
+  },
+  {
+    id: 'ex50', section: 'composition',
+    statement: "Si g∘f est surjective, que peut-on affirmer ?",
+    options: [
+      "g est surjective (c'est la DERNIÈRE fonction qui hérite)",
+      "f est surjective",
+      "f et g sont toutes les deux surjectives",
+    ],
+    correctIndex: 0,
+    explain: "Tout z de l'arrivée s'écrit g(f(x)) : c'est donc g(y) avec y=f(x), g atteint z. On sort par g.",
+    wrongExplain: {
+      1: "Faux : f(x)=eˣ et g(y)=ln|y| (g(0)=0) donnent g∘f = identité de ℝ, surjective, alors que f ne l'est pas (−1 n'est pas atteint).",
+      2: "Même contre-exemple : f n'est pas surjective.",
+    },
+  },
+  {
+    id: 'ex51', section: 'image-directe',
+    statement: "Quel exemple montre que f(A) ∩ f(B) ⊆ f(A ∩ B) est FAUX en général ?",
+    options: [
+      "f(x)=x², A={−1}, B={1} : f(A∩B)=∅ mais f(A)∩f(B)={1}",
+      "f(x)=x, A=[0,1], B=[1,2]",
+      "f(x)=2x+1, A=]0,2[, B=]1,3[",
+    ],
+    correctIndex: 0,
+    explain: "L'inclusion dans l'autre sens, f(A∩B) ⊆ f(A)∩f(B), est toujours vraie. Pour la réciproque, f doit identifier deux éléments : x² envoie −1 et 1 sur 1, mais A∩B est vide.",
+    wrongExplain: {
+      1: "Ici f est injective : f(A∩B)={1}=f(A)∩f(B), l'inclusion réciproque est vraie. Un contre-exemple demande une f NON injective.",
+      2: "f(x)=2x+1 est injective : f(A∩B)=]3,5[=f(A)∩f(B). Pas un contre-exemple.",
+    },
+  },
+  {
+    id: 'ex52', section: 'image-reciproque',
+    statement: "Pour calculer f⁻¹(B) par une chaîne d'équivalences, on commence par :",
+    options: [
+      "« Soit x dans l'ensemble de départ. x ∈ f⁻¹(B) ⇔ f(x) ∈ B ⇔ … »",
+      "« Soit y ∈ B. Posons x = … »",
+      "« Soit y ∈ f(E). »",
+    ],
+    correctIndex: 0,
+    explain: "f⁻¹(B) est un ensemble de x : on part d'un x quelconque et on traduit « x ∈ f⁻¹(B) » par « f(x) ∈ B », puis on résout.",
+    wrongExplain: {
+      1: "C'est la rédaction de l'image DIRECTE (⊇) : on part d'un y et on construit un antécédent.",
+      2: "f(E) est l'image de f : ce n'est pas l'ensemble qu'on cherche.",
+    },
+  },
+  {
+    id: 'ex53', section: 'image-reciproque',
+    statement: "Pour f(x)=x/(x−1) sur ]0,1[ ∪ ]1,+∞[ et B=[3/4, 3/2[, quel est A=f⁻¹(B) ? (on découpe x&lt;1 et x&gt;1)",
+    options: [
+      "]3, +∞[",
+      "[3, +∞[",
+      "]1, 3[",
+    ],
+    correctIndex: 0,
+    explain: "Pour x&lt;1, f(x) ≤ 0 : aucune valeur dans B. Pour x&gt;1, f(x)=1+1/(x−1) &gt; 1, et f(x)&lt;3/2 ⇔ 1/(x−1)&lt;1/2 ⇔ x&gt;3. D'où A=]3,+∞[.",
+    wrongExplain: {
+      1: "x=3 donne f(3)=3/2, qui n'est PAS dans B=[3/4,3/2[ (borne ouverte) : 3 est exclu.",
+      2: "Sur ]1,3[, f(x)&gt;3/2 : c'est l'ensemble des x dont l'image est AU-DESSUS de B.",
+    },
+  },
 ];
 
 const SECTIONS = [

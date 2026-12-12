@@ -2470,6 +2470,366 @@ const EXERCISES = [
       2: 'Quand le maximum existe, il est exactement ÉGAL à la borne supérieure, jamais strictement inférieur à elle.',
     },
   },
+  {
+    id: 'ex191', section: 'borne-sup-inf',
+    statement: "Pour \\(u_n=\\tfrac12+\\tfrac{(-1)^n}{n}\\) (\\(n\\ge1\\)) et \\(A=\\{u_n\\}\\), on sait seulement \\(-\\tfrac12\\le u_n\\le\\tfrac32\\). Que peut-on en déduire ?",
+    options: [
+      "\\(A\\) est non vide, majorée et minorée : \\(\\inf A\\) et \\(\\sup A\\) existent ; rien n'est dit sur \\(\\min\\) et \\(\\max\\)",
+      "\\(\\min A=-\\tfrac12\\) et \\(\\max A=\\tfrac32\\)",
+      "\\(\\inf A\\) et \\(\\sup A\\) n'existent que si \\(A\\) est fini",
+    ],
+    correctIndex: 0,
+    explain: "Th. II-1 : toute partie non vide majorée a une borne sup (minorée : une borne inf). Les bornes inégalités ne disent pas que \\(-\\tfrac12\\) ou \\(\\tfrac32\\) sont ATTEINTS.",
+    wrongExplain: {
+      1: "Un majorant n'est pas un maximum : \\(\\tfrac32\\) n'est atteint par aucun \\(u_n\\) (\\(u_n\\le1\\) en fait).",
+      2: "Faux : \\(\\mathbb{R}\\) étant complet, toute partie non vide majorée a une borne sup, finie ou non.",
+    },
+  },
+  {
+    id: 'ex192', section: 'borne-sup-inf',
+    statement: "Pour \\(P=\\{\\tfrac12+\\tfrac1{2n}\\ ;\\ n\\in\\mathbb{N}^*\\}\\), quels sont \\(\\min P\\) et \\(\\max P\\) ?",
+    options: [
+      "\\(\\max P=1\\) (atteint pour \\(n=1\\)) ; \\(\\min P\\) n'existe pas",
+      "\\(\\min P=\\tfrac12\\) et \\(\\max P=1\\)",
+      "Ni \\(\\min P\\) ni \\(\\max P\\) n'existent",
+    ],
+    correctIndex: 0,
+    explain: "\\(\\tfrac12+\\tfrac1{2n}\\le1\\) avec égalité pour \\(n=1\\) : max. Mais \\(\\tfrac12+\\tfrac1{2n}&gt;\\tfrac12\\) pour tout \\(n\\) : \\(\\tfrac12\\) minore sans être atteint.",
+    wrongExplain: {
+      1: "\\(\\tfrac12\\) n'appartient pas à \\(P\\) (il faudrait \\(1/(2n)=0\\)) : c'est un inf, pas un min.",
+      2: "Le max existe : \\(1=u_2\\in P\\) majore \\(P\\) (le max est TOUJOURS atteint).",
+    },
+  },
+  {
+    id: 'ex193', section: 'borne-sup-inf',
+    statement: "Soit \\(\\varepsilon&gt;0\\). L'inégalité \\(\\tfrac1{2n}&lt;\\varepsilon\\) est vraie dès que :",
+    options: [
+      "\\(n&gt;\\dfrac1{2\\varepsilon}\\), par exemple \\(n=\\lfloor\\tfrac1{2\\varepsilon}\\rfloor+1\\)",
+      "\\(n&lt;\\dfrac1{2\\varepsilon}\\)",
+      "\\(n&gt;2\\varepsilon\\)",
+    ],
+    correctIndex: 0,
+    explain: "\\(\\tfrac1{2n}&lt;\\varepsilon\\iff n&gt;\\tfrac1{2\\varepsilon}\\) (on inverse, \\(n\\) et \\(\\varepsilon\\) positifs). La partie entière plus 1 donne un entier STRICTEMENT plus grand.",
+    wrongExplain: {
+      1: "On a gardé le sens de l'inégalité en inversant : en passant à l'inverse, \\(&lt;\\) devient \\(&gt;\\).",
+      2: "\\(1/(2\\varepsilon)\\) est la bonne borne, pas \\(2\\varepsilon\\).",
+    },
+  },
+  {
+    id: 'ex194', section: 'borne-sup-inf',
+    statement: "Pour \\(P\\), on a \\(\\forall x\\in P,\\ x\\ge\\tfrac12\\) et \\(\\forall\\varepsilon&gt;0,\\ \\exists x\\in P,\\ x&lt;\\tfrac12+\\varepsilon\\). Cela prouve :",
+    options: [
+      "\\(\\inf P=\\tfrac12\\) (caractérisation par \\(\\varepsilon\\), Th. II-2)",
+      "\\(\\min P=\\tfrac12\\)",
+      "\\(\\sup P=\\tfrac12\\)",
+    ],
+    correctIndex: 0,
+    explain: "Ce sont les deux conditions de la caractérisation de l'inf : \\(\\tfrac12\\) minore, et aucun nombre plus grand ne minore.",
+    wrongExplain: {
+      1: "\\(\\min\\) exige \\(\\tfrac12\\in P\\), ce qui est faux ici.",
+      2: "\\(\\tfrac12\\) minore \\(P\\) : c'est le plus petit côté, pas le plus grand (\\(\\sup P=1\\)).",
+    },
+  },
+  {
+    id: 'ex195', section: 'borne-sup-inf',
+    statement: "Pour \\(I=\\{u_{2n+1}\\ ;\\ n\\in\\mathbb{N}\\}\\) avec \\(u_{2n+1}=\\tfrac12-\\tfrac1{2n+1}\\) (croissante, \\(-\\tfrac12\\le u_{2n+1}&lt;\\tfrac12\\)) :",
+    options: [
+      "\\(\\inf I=\\min I=-\\tfrac12\\) (atteint pour \\(n=0\\)) ; \\(\\sup I=\\tfrac12\\) non atteint",
+      "\\(\\min I=-\\tfrac12\\) et \\(\\max I=\\tfrac12\\)",
+      "\\(\\inf I=-\\tfrac12\\) et \\(\\sup I=\\tfrac32\\)",
+    ],
+    correctIndex: 0,
+    explain: "Croissante : le plus petit terme est \\(u_1=-\\tfrac12\\). \\(\\tfrac12\\) majore et est approché par \\(\\tfrac12-\\tfrac1{2n+1}\\) sans jamais être atteint : sup, pas max.",
+    wrongExplain: {
+      1: "\\(\\max I=\\tfrac12\\) exigerait \\(u_{2n+1}=\\tfrac12\\) pour un \\(n\\), impossible (\\(\\tfrac1{2n+1}&gt;0\\)).",
+      2: "\\(\\tfrac32\\) est un majorant, pas le plus petit : \\(\\tfrac12\\) majore déjà \\(I\\).",
+    },
+  },
+  {
+    id: 'ex196', section: 'borne-sup-inf',
+    statement: "Avec \\(A=P\\cup I\\) (indices pairs et impairs), que valent \\(\\inf A\\) et \\(\\sup A\\) ?",
+    options: [
+      "\\(\\inf A=-\\tfrac12\\) et \\(\\sup A=1\\)",
+      "\\(\\inf A=\\tfrac12\\) et \\(\\sup A=1\\)",
+      "\\(\\inf A=-\\tfrac12\\) et \\(\\sup A=\\tfrac32\\)",
+    ],
+    correctIndex: 0,
+    explain: "\\(\\inf A=\\min(\\inf P,\\inf I)=\\min(\\tfrac12,-\\tfrac12)=-\\tfrac12\\) ; \\(\\sup A=\\max(\\sup P,\\sup I)=\\max(1,\\tfrac12)=1\\) (c'est même un max, \\(u_2=1\\)).",
+    wrongExplain: {
+      1: "\\(\\tfrac12\\) est l'inf de \\(P\\) seulement : \\(I\\) contient \\(-\\tfrac12&lt;\\tfrac12\\).",
+      2: "\\(\\tfrac32\\) est le majorant de la question 1, très au-dessus de \\(u_2=1\\) : ce n'est pas le plus petit majorant.",
+    },
+  },
+  {
+    id: 'ex197', section: 'equivalents-td',
+    statement: "Pour \\(u_n=(1+n)^4-(1-n)^4\\), pourquoi « \\((1+n)^4\\sim n^4\\) et \\((1-n)^4\\sim n^4\\), donc \\(u_n\\sim n^4-n^4=0\\) » est-il FAUX ?",
+    options: [
+      "On ne soustrait jamais des équivalents (et « \\(\\sim0\\) » n'a de sens que pour une suite nulle à partir d'un certain rang)",
+      "Parce que \\((1-n)^4\\) n'est pas équivalent à \\(n^4\\)",
+      "Parce que les deux suites tendent vers \\(+\\infty\\), donc \\(\\sim\\) ne s'applique pas",
+    ],
+    correctIndex: 0,
+    explain: "Chaque équivalent est juste, mais la différence d'équivalents ne l'est pas : \\(u_n=8n^3+8n\\) n'est pas nulle. Conseil du TD : ne pas soustraire d'équivalents.",
+    wrongExplain: {
+      1: "Si : \\((1-n)^4=(n-1)^4\\sim n^4\\). Les deux équivalents sont vrais, c'est la SOUSTRACTION qui est interdite.",
+      2: "\\(\\sim\\) s'applique très bien à des suites qui tendent vers l'infini (\\(n+1\\sim n\\)).",
+    },
+  },
+  {
+    id: 'ex198', section: 'equivalents-td',
+    statement: "En développant, \\(u_n=8n^3+8n\\), soit \\(u_n=8n^3\\big(1+\\tfrac1{n^2}\\big)\\). Un équivalent de \\(u_n\\) est :",
+    options: [
+      "\\(8n^3\\)",
+      "\\(8n\\)",
+      "\\(0\\)",
+    ],
+    correctIndex: 0,
+    explain: "\\(u_n/(8n^3)=1+1/n^2\\to1\\) et \\(8n^3\\neq0\\) à partir d'un certain rang : \\(u_n\\sim8n^3\\) (le terme de plus haut degré après développement).",
+    wrongExplain: {
+      1: "\\(8n\\) est le terme dominant en 0, pas en \\(+\\infty\\) : \\(8n/(8n^3)\\to0\\), pas 1.",
+      2: "\\(u_n\\) n'est pas nulle (\\(u_1=16\\)) : un équivalent à 0 est impossible.",
+    },
+  },
+  {
+    id: 'ex199', section: 'equivalents-td',
+    statement: "Méthode du TD pour un équivalent de \\(u_n=v_n+w_n\\) : on cherche",
+    options: [
+      "\\(x_n\\) et \\(y_n\\) avec \\(u_n=x_n\\,y_n\\), \\(y_n\\to1\\) et \\(x_n\\neq0\\) à partir d'un certain rang : alors \\(u_n\\sim x_n\\)",
+      "\\(x_n\\) et \\(y_n\\) avec \\(u_n=x_n+y_n\\), \\(y_n\\to0\\) : alors \\(u_n\\sim x_n\\)",
+      "des équivalents de \\(v_n\\) et de \\(w_n\\) qu'on additionne",
+    ],
+    correctIndex: 0,
+    explain: "\\(u_n/x_n=y_n\\to1\\) est exactement la définition de \\(u_n\\sim x_n\\), à condition de pouvoir diviser par \\(x_n\\) (non nul APCR).",
+    wrongExplain: {
+      1: "Faux : avec \\(x_n=1/n\\) et \\(y_n=1/\\sqrt n\\to0\\), \\(u_n=1/n+1/\\sqrt n\\sim1/\\sqrt n\\), et non \\(1/n\\). Ce qui compte est le QUOTIENT \\(u_n/x_n\\to1\\), pas une différence qui tend vers 0.",
+      2: "On n'additionne jamais des équivalents (contre-exemple : \\(n+1\\sim n\\), \\(2-n\\sim1-n\\), mais \\(3\\not\\sim1\\)).",
+    },
+  },
+  {
+    id: 'ex200', section: 'equivalents-td',
+    statement: "Pour \\(u_n=A-B\\) avec \\(A=\\sqrt{n^2+n+1}\\) et \\(B=\\sqrt{n^2+n-1}\\), la première étape est :",
+    options: [
+      "Multiplier et diviser par la quantité conjuguée \\(A+B\\)",
+      "Écrire \\(A\\sim n\\) et \\(B\\sim n\\), donc \\(u_n\\sim0\\)",
+      "Élever \\(u_n\\) au carré",
+    ],
+    correctIndex: 0,
+    explain: "Conseil du TD : faire la conjuguée pour les racines. Le numérateur devient \\((n^2+n+1)-(n^2+n-1)=2\\).",
+    wrongExplain: {
+      1: "On soustrait deux équivalents : interdit, et le résultat \\(\\sim0\\) est faux.",
+      2: "Élever au carré ne supprime pas la différence de racines et change la suite.",
+    },
+  },
+  {
+    id: 'ex201', section: 'equivalents-td',
+    statement: "Avec \\(u_n=\\dfrac{2}{A+B}\\), où \\(A=\\sqrt{n^2+n+1}\\) et \\(B=\\sqrt{n^2+n-1}\\), un équivalent de \\(u_n\\) est :",
+    options: [
+      "\\(\\dfrac1n\\)",
+      "\\(\\dfrac2n\\)",
+      "\\(0\\)",
+    ],
+    correctIndex: 0,
+    explain: "On factorise \\(n\\) au dénominateur : \\(\\sqrt{n^2+n+1}+\\sqrt{n^2+n-1}=n\\big(\\sqrt{1+1/n+1/n^2}+\\sqrt{1+1/n-1/n^2}\\big)\\), et la parenthèse tend vers \\(2\\). Donc \\(u_n\\big/\\tfrac1n=2/(\\text{parenthèse})\\to1\\) : \\(u_n\\sim\\tfrac1n\\).",
+    wrongExplain: {
+      1: "On a oublié que le dénominateur vaut environ \\(2n\\) (deux racines \\(\\sim n\\)) : \\(2/(2n)=1/n\\).",
+      2: "\\(u_n&gt;0\\) : un équivalent à 0 est impossible.",
+    },
+  },
+  {
+    id: 'ex202', section: 'equivalents-td',
+    statement: "\\(\\sqrt{n+1}-\\sqrt n\\) est égal à :",
+    options: [
+      "\\(\\dfrac{1}{\\sqrt{n+1}+\\sqrt n}\\)",
+      "\\(1\\)",
+      "\\(\\dfrac{1}{\\sqrt{n+1}}\\)",
+    ],
+    correctIndex: 0,
+    explain: "Conjuguée : \\(a-b=(a^2-b^2)/(a+b)\\), avec \\(a^2-b^2=(n+1)-n=1\\).",
+    wrongExplain: {
+      1: "Cette différence tend vers 0 (la racine varie de moins en moins) : elle ne vaut pas 1.",
+      2: "On a oublié \\(+\\sqrt n\\) au dénominateur : \\(1/\\sqrt{n+1}\\neq1/(\\sqrt{n+1}+\\sqrt n)\\).",
+    },
+  },
+  {
+    id: 'ex203', section: 'equivalents-td',
+    statement: "La somme télescopique \\(\\sum_{k=1}^{n}\\big(\\sqrt{k+1}-\\sqrt k\\big)\\) vaut :",
+    options: [
+      "\\(\\sqrt{n+1}-1\\)",
+      "\\(\\sqrt{n+1}-\\sqrt n\\)",
+      "\\(\\sqrt n-1\\)",
+    ],
+    correctIndex: 0,
+    explain: "Il reste le dernier terme positif \\(\\sqrt{n+1}\\) et le tout premier terme négatif \\(-\\sqrt1=-1\\).",
+    wrongExplain: {
+      1: "C'est seulement le dernier terme de la somme.",
+      2: "Le dernier \\(+\\sqrt{k+1}\\) pour \\(k=n\\) est \\(\\sqrt{n+1}\\), pas \\(\\sqrt n\\).",
+    },
+  },
+  {
+    id: 'ex204', section: 'equivalents-td',
+    statement: "La somme télescopique \\(\\sum_{k=1}^{n}\\big(\\sqrt k-\\sqrt{k-1}\\big)\\) vaut :",
+    options: [
+      "\\(\\sqrt n\\)",
+      "\\(\\sqrt n-1\\)",
+      "\\(\\sqrt{n-1}\\)",
+    ],
+    correctIndex: 0,
+    explain: "Il reste \\(\\sqrt n\\) et le premier terme négatif \\(-\\sqrt{0}=0\\) : le bord bas disparaît.",
+    wrongExplain: {
+      1: "Le premier terme est \\(\\sqrt1-\\sqrt0=1\\) : le terme négatif est \\(-\\sqrt0=0\\), pas \\(-1\\).",
+      2: "\\(\\sqrt{n-1}\\) est le terme négatif du dernier terme ; le terme positif \\(+\\sqrt n\\) du même terme, lui, ne s'annule avec rien.",
+    },
+  },
+  {
+    id: 'ex205', section: 'equivalents-td',
+    statement: "Pour \\(u_n=\\sum_{k=1}^n\\tfrac1{\\sqrt k}\\), on a \\(2(\\sqrt{n+1}-1)\\leq u_n\\leq2\\sqrt n\\). On peut en conclure :",
+    options: [
+      "\\(u_n\\to+\\infty\\) (le minorant tend vers \\(+\\infty\\))",
+      "\\(u_n\\) converge, car elle est majorée par \\(2\\sqrt n\\)",
+      "\\(u_n\\to2\\)",
+    ],
+    correctIndex: 0,
+    explain: "Comparaison : une suite plus grande qu'une suite qui tend vers \\(+\\infty\\) tend aussi vers \\(+\\infty\\).",
+    wrongExplain: {
+      1: "Le majorant \\(2\\sqrt n\\) n'est pas borné : il tend lui-même vers \\(+\\infty\\). Majorée par une suite qui grandit ne donne rien.",
+      2: "Aucun des deux encadrants ne tend vers 2.",
+    },
+  },
+  {
+    id: 'ex206', section: 'equivalents-td',
+    statement: "Pour montrer \\(u_n\\sim2\\sqrt n\\), on divise l'encadrement par \\(2\\sqrt n\\) (qui est \\(\\neq0\\)). Quel théorème conclut que \\(u_n/(2\\sqrt n)\\to1\\) ?",
+    options: [
+      "Le théorème d'encadrement : minorant \\(\\to1\\), majorant \\(=1\\)",
+      "Le théorème de la limite monotone",
+      "L'inégalité triangulaire",
+    ],
+    correctIndex: 0,
+    explain: "Après division : \\(\\sqrt{1+1/n}-1/\\sqrt n\\leq u_n/(2\\sqrt n)\\leq1\\), le minorant tend vers 1 : encadrement.",
+    wrongExplain: {
+      1: "On ne sait pas ici que le quotient est monotone : c'est l'encadrement qui donne la limite.",
+      2: "L'inégalité triangulaire majore une somme par la somme des valeurs absolues : elle n'intervient pas.",
+    },
+  },
+  {
+    id: 'ex207', section: 'suite-sinus',
+    statement: "Pour \\(u_0=1\\), \\(u_{n+1}=\\sin u_n\\), pourquoi \\(0&lt;\\sin x&lt;x\\) sur \\(]0,1]\\) ?",
+    options: [
+      "Avec \\(g(x)=x-\\sin x\\) : \\(g'(x)=1-\\cos x&gt;0\\), \\(g(0)=0\\), donc \\(g(x)&gt;0\\) ; et \\(\\sin x&gt;0\\) sur \\(]0,\\pi[\\)",
+      "Parce que \\(\\sin\\) est croissante sur \\([0,1]\\) et \\(\\sin0=0\\)",
+      "Parce que \\(\\sin x\\le1\\)",
+    ],
+    correctIndex: 0,
+    explain: "On compare avec \\(x\\) par l'étude de \\(g=x-\\sin\\) : \\(g\\) strictement croissante sur \\([0,1]\\) et nulle en 0 donne \\(\\sin x&lt;x\\).",
+    wrongExplain: {
+      1: "Ça donne \\(\\sin x&gt;0\\), pas \\(\\sin x&lt;x\\) (il faut comparer à \\(x\\)).",
+      2: "\\(\\sin x\\le1\\) ne compare pas \\(\\sin x\\) à \\(x\\) (par exemple \\(x=0{,}1\\) est plus petit que 1).",
+    },
+  },
+  {
+    id: 'ex208', section: 'suite-sinus',
+    statement: "Récurrence sur \\(0&lt;u_n\\le1\\). L'hérédité s'écrit :",
+    options: [
+      "Si \\(u_n\\in]0,1]\\), alors \\(0&lt;\\sin u_n&lt;u_n\\le1\\)",
+      "\\(u_n&gt;0\\Rightarrow\\sin u_n&gt;0\\), car \\(\\sin\\) est positif sur \\(\\mathbb{R}\\)",
+      "\\(u_n\\le1\\Rightarrow\\sin u_n\\le1\\), ce qui donne aussi \\(\\sin u_n&gt;0\\)",
+    ],
+    correctIndex: 0,
+    explain: "On applique la propriété \\(0&lt;\\sin x&lt;x\\) sur \\(]0,1]\\) à \\(x=u_n\\) : elle donne à la fois la positivité et \\(u_{n+1}&lt;u_n\\le1\\).",
+    wrongExplain: {
+      1: "Faux : \\(\\sin\\) est négatif sur \\(]\\pi,2\\pi[\\) ; c'est parce que \\(u_n\\in]0,1]\\subset]0,\\pi[\\) que \\(\\sin u_n&gt;0\\).",
+      2: "\\(\\sin u_n\\le1\\) ne donne pas \\(\\sin u_n&gt;0\\) : la minoration par 0 demande un autre argument.",
+    },
+  },
+  {
+    id: 'ex209', section: 'suite-sinus',
+    statement: "\\((u_n)\\) est décroissante et minorée par 0. On conclut :",
+    options: [
+      "\\((u_n)\\) converge (théorème de la limite monotone) vers \\(\\ell\\in[0,1]\\)",
+      "\\((u_n)\\) converge vers 0, car elle est minorée par 0",
+      "\\((u_n)\\) diverge vers \\(-\\infty\\)",
+    ],
+    correctIndex: 0,
+    explain: "Limite monotone : décroissante et minorée implique convergente. La limite \\(\\ell\\) vérifie \\(0\\le\\ell\\le1\\) (passage à la limite dans des inégalités LARGES).",
+    wrongExplain: {
+      1: "Minorée par 0 ne dit pas que la limite est 0 : \\(\\ell\\) pourrait valoir \\(0{,}3\\). Il faut encore trouver \\(\\ell\\).",
+      2: "Minorée par 0 : elle ne peut pas tendre vers \\(-\\infty\\).",
+    },
+  },
+  {
+    id: 'ex210', section: 'suite-sinus',
+    statement: "Par passage à la limite, \\(\\ell=\\sin\\ell\\). Pour conclure \\(\\ell=0\\) on rédige :",
+    options: [
+      "Par l'absurde : si \\(\\ell&gt;0\\), alors \\(\\ell\\in]0,1]\\) et \\(\\sin\\ell&lt;\\ell\\) : contradiction. Donc \\(\\ell=0\\)",
+      "\\(\\sin\\ell=\\ell\\) donc \\(\\ell=1\\)",
+      "\\(\\ell\\) est positive, donc \\(\\ell=0\\)",
+    ],
+    correctIndex: 0,
+    explain: "On utilise 0 &lt; sin x &lt; x sur ]0,1] : si \\(\\ell\\) était strictement positive, elle vérifierait \\(\\sin\\ell&lt;\\ell\\), contredisant \\(\\ell=\\sin\\ell\\). (« KO » dans le corrigé de M. Meunier.)",
+    wrongExplain: {
+      1: "\\(\\sin1\\approx0{,}84\\neq1\\) : 1 n'est pas solution de \\(x=\\sin x\\).",
+      2: "Positive ne veut pas dire nulle : « positive » n'est pas une conclusion valide.",
+    },
+  },
+  {
+    id: 'ex211', section: 'suite-sinus',
+    statement: "Pour \\(|u_n-3|\\le3/n\\), on montre \\(u_n\\to3\\) avec \\(\\varepsilon&gt;0\\) en posant :",
+    options: [
+      "\\(N=\\lfloor3/\\varepsilon\\rfloor+1\\) : pour \\(n\\ge N\\), \\(3/n\\le3/N&lt;\\varepsilon\\)",
+      "\\(N=\\lfloor3/\\varepsilon\\rfloor\\) : pour \\(n\\ge N\\), \\(3/n&lt;\\varepsilon\\)",
+      "\\(N=\\lfloor\\varepsilon/3\\rfloor+1\\)",
+    ],
+    correctIndex: 0,
+    explain: "Rédaction du corrigé : « Soit \\(\\varepsilon&gt;0\\). Posons \\(N=\\lfloor3/\\varepsilon\\rfloor+1\\) » ; \\(N&gt;3/\\varepsilon\\) donc \\(3/N&lt;\\varepsilon\\).",
+    wrongExplain: {
+      1: "Avec \\(N=\\lfloor3/\\varepsilon\\rfloor\\le3/\\varepsilon\\), on a \\(3/N\\ge\\varepsilon\\) : l'inégalité stricte n'est pas garantie. Le +1 sert à passer strictement au-dessus.",
+      2: "\\(\\varepsilon/3\\) est l'inverse de ce qu'il faut : pour un \\(\\varepsilon\\) petit, il faut un \\(N\\) grand.",
+    },
+  },
+  {
+    id: 'ex212', section: 'suite-sinus',
+    statement: "Quel contre-exemple montre qu'on ne peut pas additionner des équivalents ?",
+    options: [
+      "\\(n+1\\sim n\\) et \\(2-n\\sim1-n\\), mais les sommes \\(3\\) et \\(1\\) ne sont pas équivalentes",
+      "\\(n+1\\sim n\\) et \\(n+2\\sim n\\) : les sommes \\(2n+3\\sim2n\\)",
+      "\\(n^2\\sim n^2+1\\) et \\(n\\sim n+1\\) : les sommes \\(n^2+n\\sim n^2+n+2\\)",
+    ],
+    correctIndex: 0,
+    explain: "Deux équivalents valides, mais leur somme change complètement : \\(3\\) n'est pas équivalent à \\(1\\) (rapport 3).",
+    wrongExplain: {
+      1: "Ici l'addition marche (même signe, termes qui ne s'annulent pas) : ce n'est pas un contre-exemple.",
+      2: "Les deux sommes sont bien équivalentes : ce n'est pas un contre-exemple.",
+    },
+  },
+  {
+    id: 'ex213', section: 'suite-sinus',
+    statement: "Pour \\(u_n=\\tfrac n{n+1}\\sin\\tfrac{n\\pi}3\\), pourquoi les extraites \\(u_{6n+1}\\) et \\(u_{6n+4}\\) prouvent-elles que \\((u_n)\\) diverge ?",
+    options: [
+      "Elles tendent vers \\(\\tfrac{\\sqrt3}2\\) et \\(-\\tfrac{\\sqrt3}2\\) : si \\(u_n\\to\\ell\\), toute extraite tendrait vers \\(\\ell\\)",
+      "Parce que ces deux extraites sont croissantes",
+      "Parce qu'elles tendent toutes les deux vers 0",
+    ],
+    correctIndex: 0,
+    explain: "\\(\\sin(\\tfrac{\\pi}3)=\\tfrac{\\sqrt3}2\\) et \\(\\sin(\\tfrac{4\\pi}3)=-\\tfrac{\\sqrt3}2\\) avec \\(\\tfrac n{n+1}\\to1\\). Deux extraites de limites différentes : par l'absurde, \\(\\tfrac{\\sqrt3}2=\\ell=-\\tfrac{\\sqrt3}2\\) est impossible.",
+    wrongExplain: {
+      1: "Croissante ou non n'a aucun rapport : c'est la différence de limites qui compte.",
+      2: "Elles ne tendent pas vers 0 : \\(\\sin(\\pi/3)\\neq0\\).",
+    },
+  },
+  {
+    id: 'ex214', section: 'suite-sinus',
+    statement: "Ici \\((u_{3n})\\) est nulle donc converge, alors que \\((u_n)\\) diverge. Cela montre :",
+    options: [
+      "Qu'une suite peut avoir une extraite convergente sans être convergente",
+      "Une contradiction avec le cours",
+      "Que \\((u_n)\\) converge aussi",
+    ],
+    correctIndex: 0,
+    explain: "Dans le sens direct : \\(u_n\\to\\ell\\) implique toutes les extraites \\(\\to\\ell\\). La réciproque est fausse : une SEULE extraite convergente ne suffit pas (autre exemple : \\((-1)^n\\)).",
+    wrongExplain: {
+      1: "Aucune contradiction : le cours dit « converge ⇒ toutes les extraites convergent vers la même limite », pas la réciproque.",
+      2: "Faux : on a justement montré par les extraites en \\(6n+1\\) et \\(6n+4\\) qu'elle diverge.",
+    },
+  },
 ];
 
 const SECTIONS = [
@@ -2560,6 +2920,14 @@ const SECTIONS = [
   {
     id: 'borne-sup-inf', title: '§22 — BORNE SUPÉRIEURE, BORNE INFÉRIEURE',
     cours: '<span class="math">Borne sup</span> = plus petit des majorants ; <span class="math">borne inf</span> = plus grand des minorants<br><span class="math">Théorème</span> (admis) : toute partie de \\(\\mathbb{R}\\) non vide et majorée a une borne sup (minorée \\(\\to\\) borne inf)<br>\\(\\max A\\) existe \\(\\Rightarrow\\) \\(\\max A=\\sup A\\), mais la réciproque est FAUSSE : le sup peut exister sans être atteint<br><span class="math">Caractérisation ε</span> de \\(M=\\sup A\\) : \\(\\forall x\\in A,x\\leq M\\) ET \\(\\forall\\varepsilon&gt;0,\\exists x\\in A,M-\\varepsilon&lt;x\\) (un SEUL élément suffit à chaque fois)',
+  },
+  {
+    id: 'equivalents-td', title: "§23 — ÉQUIVALENTS : MÉTHODES DU TD DU 9 DÉCEMBRE",
+    cours: "<span class=\"math\">Ne pas soustraire d'équivalents</span> ; somme d'équivalents : seulement pour des polynômes développés (on garde le terme de plus haut degré)<br><span class=\"math\">Méthode</span> : \\(u_n=x_n\\,y_n\\) avec \\(y_n\\to1\\) et \\(x_n\\neq0\\) APCR \\(\\Rightarrow u_n\\sim x_n\\)<br><span class=\"math\">Racines</span> : quantité conjuguée, \\(a-b=(a^2-b^2)/(a+b)\\) ; les inverses renversent les inégalités<br><span class=\"math\">Encadrer et télescoper</span> : la conjuguée écrit \\(\\sqrt{k+1}-\\sqrt k\\) comme \\(1/(\\sqrt{k+1}+\\sqrt k)\\), ce qui encadre \\(1/\\sqrt k\\) entre deux différences de racines ; on somme de \\(k=1\\) à \\(n\\) : il reste les bords<br><span class=\"math\">Équivalent d'une somme</span> : deviner au brouillon, puis montrer \\(u_n/x_n\\to1\\) par encadrement",
+  },
+  {
+    id: 'suite-sinus', title: "§24 — SUITE RÉCURRENTE DU SINUS ET SUITES EXTRAITES (SUJET D’ENTRAÎNEMENT CC2)",
+    cours: "<span class=\"math\">Récurrence \\(u_{n+1}=f(u_n)\\)</span> : initialisation, hérédité par une inégalité de \\(f\\) sur l'intervalle (ici \\(0&lt;\\sin x&lt;x\\)), monotonie, limite monotone, puis \\(\\ell=f(\\ell)\\)<br><span class=\"math\">Absurde</span> (« KO ») : on suppose \\(\\ell&gt;0\\) et on contredit \\(\\sin\\ell&lt;\\ell\\)<br><span class=\"math\">Définition par \\(\\varepsilon\\)</span> : « Soit \\(\\varepsilon&gt;0\\). Posons \\(N=\\lfloor\\cdots\\rfloor+1\\). Soit \\(n\\ge N\\)… » (le \\(+1\\) assure l'inégalité stricte)<br><span class=\"math\">Extraites</span> : \\(u_n\\to\\ell\\Rightarrow\\) toute extraite \\(\\to\\ell\\) ; deux extraites de limites différentes \\(\\Rightarrow\\) divergence ; la réciproque est fausse<br><span class=\"math\">Équivalents</span> : on n'additionne jamais des équivalents, on repasse par un quotient",
   },
 ];
 

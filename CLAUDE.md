@@ -2417,3 +2417,53 @@ longues (ça a déjà été perdu une fois, cf. ci-dessous).
   `scripts/check-versions.sh` et `scripts/check-content-escaping.js`
   au vert ; formules de `cours`/exercices juste en dessous toujours
   rendues correctement en KaTeX (vérifié capture d'écran).
+
+## Mise à jour du 12/12/2026 (v170) : documents du Drive des 9–12/12, demande « Met à jour le site L1 math »
+
+- Sources (Drive de Pierre, documents transcrits des photos de tableau,
+  tous postérieurs à la dernière mise à jour du 15/11) : « MODÈLE DES
+  PROFS — méthodes de résolution à anticiper » (conventions de
+  rédaction de M. Ortiz/M. Meunier, journal d'erreurs de Pierre, programmes
+  des CC), « Journal d'erreurs — Maths L1 », « Analyse – CC2 sujet
+  d'entraînement + corrigé (Marius Meunier) », TD Analyse du 09/12
+  (exercices 8 et 9 : équivalents, encadrement de 1/√n et télescopage),
+  photos Analyse du 10/12 (Ex 5 borne sup/inf d'un ancien CC), TD AL1 du
+  09/12 (Ex 14 famille libre, Ex 38 plan engendré), TD R&E du 10/12
+  (Ex 29 chap. V, f(x)=x/(x−1)), photos Calculus du 10/12 (tableau des
+  dérivées au programme du CC2).
+- 53 questions ajoutées, dans des sections existantes sauf deux nouvelles
+  pour ANALYSE : LOGIQUE ex43–53 (injective/surjective/composées/images,
+  rédaction Soit/Posons), CALCULUS ex91–101 (dérivées du CC2, IPP, sommes
+  et indexation — erreurs les plus fréquentes du journal), ALGÈBRE
+  ex116–122 (famille libre (u+v,u−v), Vect d'un plan), ANALYSE ex191–214
+  (§22 borne sup/inf étoffée, **§23 équivalents**, **§24 suite du sinus et
+  suites extraites**). Totaux : LOGIQUE 53, CALCULUS 101, ALGÈBRE 122,
+  ANALYSE 214 (`chapters.js` + `SCORE : 0/N` des fiches).
+- **Convention du modèle des profs à respecter dans tout nouveau contenu** :
+  « Soit » = objet reçu, « Posons » = objet qu'on construit ; en
+  surjectivité « Soit m » SEUL puis « Posons x = … » ; objets reçus d'un ∃
+  indexés 0 ; ⇔ seulement si la réciproque est vraie ; entre deux
+  expressions, « = » (jamais ⇒/⇔) ; **la dimension n'est pas au cours
+  d'AL1** (ne jamais l'utiliser dans une réponse ou un contre-exemple) ;
+  pas de TVI ni de tableau de variations comme preuve au chap. V de R&E.
+- Une partie du contenu (rédaction attendue, programme des CC) a une
+  fiabilité « moyenne » selon le modèle lui-même (reconstruit à partir de
+  tableaux, pas de corrigé officiel de CC) — ne pas la présenter comme
+  officielle. Les corrigés sont des calculs refaits et vérifiés, pas des
+  recopies : l'ensemble f⁻¹([3/4, 3/2[) = ]3, +∞[ de la question LOGIQUE
+  n'a pas été lu au tableau (la photo s'arrêtait avant la correction).
+- Pas fait volontairement : PYTHON (programme du CC3 : récursivité, numpy,
+  chaînes — pas de transcription de TP dans cette série de documents),
+  `reflexe-data.js` (session RÉFLEXE) et le chapitre RÉFLEXES LÉVY, non
+  touchés. Le journal d'erreurs de Pierre pourrait alimenter la page
+  `mistakes.html` : pas demandé, non fait.
+- Formules : pas de formule inline plus large que l'écran à 390 px dans le
+  contenu ajouté (comparé avant/après sur 4 fiches, 0 nouveau débordement) ;
+  les débordements déjà présents ailleurs (61 formules à 320 px sur
+  ANALYSE avant cette version) ne sont pas de ce chantier.
+- Testé : `scripts/check-versions.sh` et `scripts/check-content-escaping.js`
+  au vert ; `node -c` sur les 4 fiches ; comptage Node (ids uniques,
+  sections non vides, 3 options, explication de chaque mauvaise réponse) ;
+  Playwright 320/390 px mode continu : 0 `.katex-error`, 0 `\(` brut, 0
+  erreur JS ; réponse fausse validée sur ex200 : « INCORRECT » + explication
+  de ce choix.
