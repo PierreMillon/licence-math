@@ -41,8 +41,12 @@ const JS_FILES = fs.readdirSync(FICHES_DIR)
 
 // Tags HTML réellement utilisés dans le contenu des fiches (voir
 // fiche-engine.js pour le moteur, qui en a d'autres mais jamais dans
-// les CHAÎNES de contenu elles-mêmes).
-const TAG_RE = /<\/?(?:br|span(?:\s+[^<>]*)?|code|a(?:\s+[^<>]*)?)\s*\/?>/g;
+// les CHAÎNES de contenu elles-mêmes). `b` ajouté le 18/12/2026 :
+// absent de cette liste lors du tout premier passage d'échappement du
+// 22/10/2026, les 9 occurrences de `<b>...</b>` (emphase, JAVA) avaient
+// été échappées en `&lt;b&gt;...&lt;/b&gt;` par erreur — resté invisible
+// tant que JAVA était `active:false`, jamais rendu à un vrai visiteur.
+const TAG_RE = /<\/?(?:br|span(?:\s+[^<>]*)?|code|a(?:\s+[^<>]*)?|b)\s*\/?>/g;
 
 let fail = false;
 

@@ -2467,3 +2467,43 @@ longues (ça a déjà été perdu une fois, cf. ci-dessous).
   Playwright 320/390 px mode continu : 0 `.katex-error`, 0 `\(` brut, 0
   erreur JS ; réponse fausse validée sur ex200 : « INCORRECT » + explication
   de ce choix.
+
+## PROBABILITÉS, STATISTIQUES, JAVA réactivés + bug `<b>` cassé trouvé sur JAVA (18/12/2026, demande explicite)
+
+- Demande : réactiver tous les chapitres désactivés depuis le semestre
+  2 de l'année dernière (PROBABILITÉS, STATISTIQUES, JAVA — les 3
+  seuls encore `active:false`). `chapters.js` + `sw.js`
+  (`ACTIVE_CHAPTER_IDS`) mis à jour, les 9 chapitres sont maintenant
+  tous actifs.
+- **Bug réel trouvé en testant JAVA** (jamais activé avant, donc jamais
+  rendu à un vrai visiteur) : débordement horizontal franc (32px à
+  320px, 67px à 390px, mode continu) — pas l'artefact KaTeX connu
+  (9-18px, déjà documenté plusieurs fois comme non-bug). Cause
+  trouvée par mesure (`el.scrollWidth - el.clientWidth` sur chaque
+  élément, pas juste `getBoundingClientRect` qui ne voyait rien) :
+  9 énoncés d'exercice contenaient `&lt;b&gt;terme&lt;/b&gt;`
+  (littéralement affiché « <b>terme</b> » à l'écran, pas mis en gras)
+  au lieu de vraies balises `<b>`/`</b>`.
+- **Cause racine, remontée au 22/10/2026** : le script d'échappement
+  `<`/`>` de cette date-là protégeait une liste de balises « réellement
+  utilisées » (`br`, `span`, `code`, `a`) avant d'échapper tout le
+  reste — `b` n'y figurait pas, probablement parce que l'audit de
+  l'époque n'avait cherché que dans le contenu des chapitres actifs
+  à CE moment-là (JAVA était déjà `active:false` depuis le début,
+  donc ses balises `<b>` n'ont jamais été vues par cette recherche,
+  et ont été échappées par erreur en même temps que les vrais signes
+  `<`/`>` mathématiques du fichier). Resté invisible 2 mois, puisque
+  personne ne pouvait tomber dessus.
+- Corrigé : les 9 occurrences dans `fiches/java.js` reconverties de
+  `&lt;b&gt;`/`&lt;/b&gt;` en `<b>`/`</b>` ; `scripts/check-content-
+  escaping.js` (`TAG_RE`) mis à jour pour protéger aussi `b` désormais
+  — un futur passage d'échappement automatique ne recassera plus ce
+  genre de balise.
+- Testé (Playwright, 320/390px, paginé/continu, les 9 chapitres) :
+  JAVA passe de 32px/67px de débordement à 0px, `<b>` bien rendu en
+  gras (vérifié capture d'écran) ; accueil et tiroir de menu
+  affichent bien les 3 chapitres réactivés ; `scripts/check-
+  versions.sh` et `scripts/check-content-escaping.js` au vert ; les
+  3 résidus de 9-18px sur LOGIQUE/CALCULUS/ANALYSE à 320px sont
+  l'artefact KaTeX déjà documenté (disparaît à 390px et en production
+  avec un vrai réseau), inchangés par ce ship.

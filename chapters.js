@@ -28,9 +28,9 @@ const CHAPTERS = [
   { id: 'calculus',     name: 'CALCULUS',      file: 'calculus.html',     total: 101, active: true },
   { id: 'algebre',      name: 'ALGÈBRE',       file: 'algebre.html',      total: 122, active: true },
   { id: 'analyse',      name: 'ANALYSE',       file: 'analyse.html',      total: 214, active: true },
-  { id: 'probabilites', name: 'PROBABILITÉS',  file: 'probabilites.html', total: 23, active: false },
-  { id: 'statistiques', name: 'STATISTIQUES',  file: 'statistiques.html', total: 17, active: false },
-  { id: 'java',         name: 'JAVA',          file: 'java.html',         total: 52, active: false },
+  { id: 'probabilites', name: 'PROBABILITÉS',  file: 'probabilites.html', total: 23, active: true },
+  { id: 'statistiques', name: 'STATISTIQUES',  file: 'statistiques.html', total: 17, active: true },
+  { id: 'java',         name: 'JAVA',          file: 'java.html',         total: 52, active: true },
   { id: 'python',       name: 'PYTHON',        file: 'python.html',       total: 49, active: true },
   { id: 'levy',         name: 'RÉFLEXES LÉVY', file: 'levy.html',         total: 44, active: true },
 ];

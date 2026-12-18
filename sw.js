@@ -38,7 +38,7 @@
    montée), soit il retélécharge tout à chaque visite sans jamais
    trouver le cache à jour (des ?v= qui ne correspondent à aucune
    entrée précachée). */
-const VERSION = 170;
+const VERSION = 171;
 const CACHE_NAME = 'l1maths-v' + VERSION;
 
 /* Fiche HTML/JS de chaque chapitre — pas un import de chapters.js
@@ -59,7 +59,7 @@ const CHAPTER_FICHE_FILES = {
   python:       { html: 'fiches/python.html',       js: 'fiches/python.js' },
   levy:         { html: 'fiches/levy.html',         js: 'fiches/levy.js' },
 };
-const ACTIVE_CHAPTER_IDS = ['logique', 'calculus', 'algebre', 'analyse', 'python', 'levy'];
+const ACTIVE_CHAPTER_IDS = ['logique', 'calculus', 'algebre', 'analyse', 'probabilites', 'statistiques', 'java', 'python', 'levy'];
 
 /* Fichiers versionnés (?v=VERSION dans les balises <link>/<script> de
    chaque page, voir scripts/check-versions.sh) — la query string est
