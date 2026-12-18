@@ -33,6 +33,7 @@ const CHAPTERS = [
   { id: 'java',         name: 'JAVA',          file: 'java.html',         total: 52, active: true },
   { id: 'python',       name: 'PYTHON',        file: 'python.html',       total: 49, active: true },
   { id: 'levy',         name: 'RÉFLEXES LÉVY', file: 'levy.html',         total: 44, active: true },
+  { id: 'topologie',    name: 'TOPOLOGIE',     file: 'topologie.html',    total: 13, active: true },
 ];
 
 /* Garde d'accès direct : si la page courante est la fiche d'un

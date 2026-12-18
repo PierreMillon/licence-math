@@ -2507,3 +2507,87 @@ longues (ça a déjà été perdu une fois, cf. ci-dessous).
   3 résidus de 9-18px sur LOGIQUE/CALCULUS/ANALYSE à 320px sont
   l'artefact KaTeX déjà documenté (disparaît à 390px et en production
   avec un vrai réseau), inchangés par ce ship.
+
+## Nouveau chapitre TOPOLOGIE, amorce minimale pour la L2 (18/12/2026, demande explicite)
+
+- Demande (vocal, reformulé) : réactiver PROBABILITÉS/STATISTIQUES/JAVA
+  (fait ci-dessus, v171) « et on va en rajouter un minimal sur les 4-5
+  premières pages de la topologie pour la L2 ». Aucun document de
+  topologie trouvé sur le Drive (recherche par titre et par recherche
+  plein texte sur "topologie"/"espace métrique") — question posée
+  explicitement à Pierre plutôt que de deviner/écrire du contenu
+  standard sans source (discipline du projet depuis le premier
+  chantier de contenu, jamais transgressée) : il a choisi de partager
+  lui-même un document plutôt que de me laisser rédiger du contenu
+  générique ou reporter. Document reçu en pièce jointe directe dans le
+  chat (pas via Drive cette fois) : « Introduction à la Topologie »,
+  Francis Nier & Dragoş Iftimie, Licence de Mathématiques, Université
+  de Rennes 1 (150 pages).
+- Scope volontairement réduit à "4-5 pages" (demande explicite
+  "minimal") : tout le §1.1 "Espaces métriques" du Chapitre 1 (pages 1
+  à 6 du polycopié) — Définitions de la distance, Propriétés de la
+  distance, Boules (ouvertes/fermées), Parties bornées/fonctions
+  bornées, Exemples (distances usuelles sur \(\mathbb{K}^n\), distance
+  triviale...), Distance entre deux parties/diamètre, Norme/espaces
+  vectoriels normés. Arrêt volontaire juste avant §1.2 "Espaces
+  topologiques" (page 7) — borné à la fin d'une sous-section complète
+  plutôt que coupé en plein milieu d'une notion, cohérent avec la
+  méthode déjà suivie sur tous les chantiers de contenu précédents.
+- Nouveau fichier `fiches/topologie.js` (13 questions, 5 sections — une
+  question par définition/proposition du §1.1, pas de section de
+  synthèse combinée cette fois, contenu trop réduit pour que ça ait un
+  sens). Deux pièges du cours repris explicitement en question : la
+  positivité \(d(x,y)\geq0\) (et \(\|x\|\geq0\) pour la norme, Exemple
+  symétrique) n'est PAS un axiome indépendant mais une conséquence des
+  trois autres ; \(d(A,B)=0\) entre deux parties n'implique PAS
+  \(A=B\) (exemple \(A=\{0\}\), \(B=\{1/(n+1)\}\) du cours).
+- Nouveau chapitre câblé exactement comme RÉFLEXES LÉVY (14/11/2026,
+  le précédent chapitre ajouté) : entrée dans `chapters.js`
+  (`active:true` d'emblée — contrairement aux chapitres de cours
+  classiques, pas de notion de "pas encore donné cette année" ici),
+  `CHAPTER_STATE_KEYS` (menu.js, `l1maths_topologie_state`, resté un
+  objet à compléter à la main, pas dérivé de chapters.js),
+  `CHAPTER_FICHE_FILES`/`ACTIVE_CHAPTER_IDS` (sw.js),
+  `fiches/topologie.html` cloné du gabarit standard. **Pas de nouvelle
+  pièce d'armure du chevalier** (knight.js/`KNIGHT_PIECES`) : comme
+  RÉFLEXES LÉVY, l'armure complète (8 pièces) existe déjà pour les 8
+  premiers chapitres — un 9e/10e chapitre "bonus" n'a simplement pas de
+  pièce associée, `app.js`/`renderChapters` gère déjà ce cas sans rien
+  à ajouter (`pieceHTML` reste vide si aucune pièce ne correspond).
+- Piège de syntaxe rencontré en écrivant le contenu : plusieurs options
+  utilisaient une notation avec "prime" (\(x_0'\), \(r'\)) — une
+  apostrophe DROITE à l'intérieur d'une chaîne JS elle-même délimitée
+  par des apostrophes droites casse la chaîne (`SyntaxError` à la
+  compilation, détecté par `node -c` avant même de tester dans un
+  navigateur). Corrigé en renommant \(x_0'\)/\(r'\) en \(x_1\)/\(r_1\)
+  (évite complètement l'apostrophe) plutôt qu'en échappant — plus
+  propre et sans risque de récidive sur ce fichier. Réflexe à garder
+  pour tout futur contenu utilisant une notation "prime" en LaTeX :
+  préférer un indice différent (\(x_1\), \(r_2\)...) à l'apostrophe
+  dans la chaîne JS source.
+- Testé (Playwright, 320/390px, paginé/continu) : 13 exercices/5
+  sections rendus, zéro `\(`/`\)` brut, zéro `.katex-error`, zéro
+  débordement ; accueil, tiroir de menu et navigation précédent/suivant
+  (TOPOLOGIE entre RÉFLEXES LÉVY et LOGIQUE, qui boucle) affichent bien
+  le nouveau chapitre ; réponse testée en direct sur l'exercice 1
+  (option fausse \(d(x,y)\geq0\) → `wrongExplain` spécifique affiché,
+  KaTeX et l'entité `&gt;` d'une autre option rendus correctement) ;
+  validation Node (13 exercices, 5 sections, aucun id dupliqué, aucune
+  section orpheline/vide, 3 options partout, `wrongExplain` complet) ;
+  `scripts/check-versions.sh` et `scripts/check-content-escaping.js`
+  au vert. Ship en v172 (séparé de la v171 réactivation/bugfix JAVA,
+  faite juste avant dans la même session).
+- Signalé par Pierre pendant ce chantier : « Java disparaît » — pas
+  reproduit (JAVA s'affiche normalement partout dans un test propre,
+  localStorage vide, zéro erreur console ; code source revérifié
+  correct : `active:true` partout, `node -c`/les deux scripts de
+  vérification au vert). Hypothèse la plus probable, pas confirmée :
+  latence normale de mise à jour du service worker en PWA (déjà
+  documentée, cf. section "Mode hors-ligne" plus haut) — son téléphone
+  a pu charger une version mise en cache d'avant la réactivation
+  (v171 shippée ~11h avant son message) avant que le service worker
+  n'ait eu l'occasion de se mettre à jour avec du réseau. Pas de
+  correctif de code à ce stade faute de pouvoir reproduire — à
+  reprendre si Pierre confirme que ça persiste après un rechargement
+  forcé (fermer complètement l'app et la rouvrir, ou forcer un
+  rafraîchissement navigateur).
